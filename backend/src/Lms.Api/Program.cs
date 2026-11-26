@@ -103,7 +103,11 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();   // only outside local development (the host handles HTTPS in production)
+}
+
 app.UseCors("Frontend");  // before authentication so preflight (OPTIONS) requests succeed
 app.UseAuthentication();  // who are you?  (must come before UseAuthorization)
 app.UseAuthorization();   // are you allowed?
